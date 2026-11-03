@@ -11,7 +11,7 @@ return {
       { 'fredrikaverpil/neotest-golang', version = '*' },
     },
     keys = function(_, keys)
-      local nt = require 'neotest'
+      local nt = setmetatable({}, { __index = function(_, k) return require('neotest')[k] end })
       return {
         {
           '<leader>tf',

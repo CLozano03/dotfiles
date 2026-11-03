@@ -1,6 +1,7 @@
 return {
    {
       'williamboman/mason.nvim',
+      cmd = { 'Mason', 'MasonInstall', 'MasonUpdate', 'MasonLog' },
       dependencies = {
          'williamboman/mason-lspconfig.nvim',
          'whoissethdaniel/mason-tool-installer.nvim',
@@ -42,6 +43,7 @@ return {
    {
       -- Configuración principal de LSP
       'neovim/nvim-lspconfig',
+      event = { 'BufReadPre', 'BufNewFile' },
       enabled = true,
       dependencies = {
          { 'williamboman/mason.nvim', config = true },

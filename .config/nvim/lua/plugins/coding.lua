@@ -133,7 +133,7 @@ return {
 
    {
       'lewis6991/ts-install.nvim',
-      -- OPTIONAL
+      dependencies = { 'nvim-treesitter/nvim-treesitter' },
       config = function()
          require('ts-install').setup {
             ensure_install = {

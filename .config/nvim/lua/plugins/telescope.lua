@@ -1,4 +1,10 @@
-local telescope_builtin = require 'telescope.builtin'
+local telescope_builtin = setmetatable({}, {
+   __index = function(_, k)
+      return function(...)
+         return require('telescope.builtin')[k](...)
+      end
+   end,
+})
 
 local function telescope_cwd()
    if vim.bo.filetype == 'oil' then

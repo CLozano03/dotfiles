@@ -29,8 +29,8 @@ require('lazy').setup {
    { 'nvim-tree/nvim-web-devicons', lazy = true },
    spec = spec,
    install = { colorscheme = {} },
-   checker = { enabled = true },
-   change_detection = { notify = true },
+   checker = { enabled = false },
+   change_detection = { notify = false },
    concurrency = 2,
    ui = {
       border = 'rounded',
