@@ -6,6 +6,7 @@ onboarding = false
 [ui]
 agent_panel_sort = "priority"            # default "spaces". priority = bloqueados/terminados arriba
 show_agent_labels_on_pane_borders = true # default false. nombre del agente en el borde del pane
+prompt_new_tab_name = false              # default true. no preguntar el nombre al crear un tab
 # status_indicators = "dots"             # o símbolos estáticos
 # sidebar_width = 26
 # confirm_close = true
@@ -14,8 +15,9 @@ show_agent_labels_on_pane_borders = true # default false. nombre del agente en e
 # mouse_capture = true
 # copy_on_select = true
 
+status_indicators = "symbols"
 [ui.toast]
-delivery = "herdr"                       # default "off". avisos dentro de herdr cuando un agente acaba o pide input
+delivery = "herdr"
 # delay_seconds = 1
 
 [ui.sound]
@@ -25,6 +27,8 @@ enabled = false                          # default true. en WSL suele no haber a
 # name = "catppuccin"
 # auto_switch = false
 
+name = "tokyo-night"
+auto_switch = false
 [terminal]
 # new_cwd = "follow"                     # los panes nuevos heredan el directorio actual
 # default_shell = ""                     # vacío = $SHELL
@@ -36,8 +40,60 @@ enabled = false                          # default true. en WSL suele no haber a
 # directory = "~/.herdr/worktrees"       # <repo>/<rama> bajo esta ruta, fuera de tus repos
 
 [keys]
-# prefix = "ctrl+b"
+prefix = "ctrl+space"                    # igual que tmux
+# Mismos atajos sin prefijo que en ~/.tmux.conf (M-V, M-S, M-Q, M-O, M-H/L, M-E)
+split_vertical = "alt+shift+v"           # dividir a la derecha
+split_horizontal = "alt+shift+s"         # dividir abajo
+close_pane = "alt+shift+q"
+zoom = "alt+shift+o"
+previous_tab = "alt+shift+h"
+next_tab = "alt+shift+l"
+resize_mode = "alt+shift+e"
+rename_tab = "alt+comma"                 # puntuación con nombre y sin Shift (shift+, depende del teclado)
+toggle_sidebar = "alt+shift+b"           # default prefix+b. ocultar/mostrar la barra lateral
 # new_worktree = "prefix+shift+g"
 # workspace_picker = "prefix+w"
 # goto = "prefix+g"
 # Sin asignar por defecto: open_worktree, remove_worktree, next_agent, previous_agent, focus_agent
+
+# Ctrl+hjkl entre panes de herdr y splits de nvim (como vim-tmux-navigator).
+# Plugin: herdr plugin install paulbkim-dev/vim-herdr-navigation --ref 7873100eb47212269005c693effb2a844986b30f
+# Lado nvim: ~/.config/nvim/after/plugin/herdr_nav.lua
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "vim-herdr-navigation.left"
+description = "navigate left (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "vim-herdr-navigation.down"
+description = "navigate down (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "vim-herdr-navigation.up"
+description = "navigate up (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "vim-herdr-navigation.right"
+description = "navigate right (vim/herdr)"
+
+# Sessionizer: saltar a/crear workspaces, agentes y proyectos (reemplaza a tmux-sessionizer)
+# Plugin: herdr plugin install thanhdat77/herdr-navigator --ref 313b753b1f98f802b7d861430a13cb95a86e8dd3
+# Config del plugin: ~/.config/herdr/plugins/config/herdr-navigator/config.toml
+[[keys.command]]
+key = "alt+shift+f"
+type = "plugin_action"
+command = "herdr-navigator.open"
+description = "jump to anything"
+
+[[keys.command]]
+key = "alt+shift+p"
+type = "plugin_action"
+command = "herdr-navigator.jump-back"
+description = "last workspace"

@@ -50,11 +50,14 @@ bindkey '^[L' clear-screen
 autoload -z edit-command-line && zle -N edit-command-line && bindkey '^e' edit-command-line
 
 bindkey '^O' autosuggest-accept
-bindkey -s ^f "tmux-sessionizer\n"
-bindkey -s '\eh' "tmux-sessionizer -s 0\n"
-bindkey -s '\et' "tmux-sessionizer -s 1\n"
-bindkey -s '\en' "tmux-sessionizer -s 2\n"
-bindkey -s '\es' "tmux-sessionizer -s 3\n"
+# Dentro de herdr no abrimos tmux anidado (HERDR_ENV=1 en sus panes)
+if [[ -z "$HERDR_ENV" ]]; then
+  bindkey -s ^f "tmux-sessionizer\n"
+  bindkey -s '\eh' "tmux-sessionizer -s 0\n"
+  bindkey -s '\et' "tmux-sessionizer -s 1\n"
+  bindkey -s '\en' "tmux-sessionizer -s 2\n"
+  bindkey -s '\es' "tmux-sessionizer -s 3\n"
+fi
 
 bindkey "^[[1;5D" backward-word
 bindkey "^[[1;5C" forward-word

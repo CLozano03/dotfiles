@@ -1,0 +1,13 @@
+# Herdr Navigator. Valores no listados = defaults (ver examples/default-config.toml del plugin)
+
+[picker]
+check_updates = false    # default true: hace `git ls-remote` a GitHub una vez al día
+
+# zoxide cubre lo frecuente; estas raíces cubren lo que aún no has visitado
+[[roots]]
+path = "~/tpf"
+max_depth = 1
+
+[[roots]]
+path = "~/tpf/projects"
+max_depth = 2
