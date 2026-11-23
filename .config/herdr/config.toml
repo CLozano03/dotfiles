@@ -1,0 +1,43 @@
+onboarding = false
+
+# Referencia de claves: https://raw.githubusercontent.com/herdrdev/herdr/v0.9.5/docs/next/website/src/data/config-reference.json
+# Lo comentado muestra el valor por defecto. Recargar: prefix+shift+r o `herdr server reload-config`.
+
+[ui]
+agent_panel_sort = "priority"            # default "spaces". priority = bloqueados/terminados arriba
+show_agent_labels_on_pane_borders = true # default false. nombre del agente en el borde del pane
+# status_indicators = "dots"             # o símbolos estáticos
+# sidebar_width = 26
+# confirm_close = true
+# prompt_new_workspace_name = false
+# hide_tab_bar_when_single_tab = false
+# mouse_capture = true
+# copy_on_select = true
+
+[ui.toast]
+delivery = "herdr"                       # default "off". avisos dentro de herdr cuando un agente acaba o pide input
+# delay_seconds = 1
+
+[ui.sound]
+enabled = false                          # default true. en WSL suele no haber audio
+
+[theme]
+# name = "catppuccin"
+# auto_switch = false
+
+[terminal]
+# new_cwd = "follow"                     # los panes nuevos heredan el directorio actual
+# default_shell = ""                     # vacío = $SHELL
+
+[session]
+# resume_agents_on_restore = true        # al reiniciar el servidor retoma las conversaciones de Claude
+
+[worktrees]
+# directory = "~/.herdr/worktrees"       # <repo>/<rama> bajo esta ruta, fuera de tus repos
+
+[keys]
+# prefix = "ctrl+b"
+# new_worktree = "prefix+shift+g"
+# workspace_picker = "prefix+w"
+# goto = "prefix+g"
+# Sin asignar por defecto: open_worktree, remove_worktree, next_agent, previous_agent, focus_agent

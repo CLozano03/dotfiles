@@ -1,8 +1,9 @@
 #!/bin/sh
 
-if [[ -z "$TMUX" ]]; then
+if [[ -z "$TMUX" && -z "$HERDR_ENV" && -z "$NO_TMUX" ]]; then
   tmux new-session -A -s main
 fi
+alias hd='NO_TMUX=1 herdr'
 
 # Shortcut to this dotfiles path is $DOTFILES
 export DOTFILES="${HOME}/dotfiles"
@@ -50,3 +51,12 @@ unalias zi 2>/dev/null
 eval "$(zoxide init zsh)"                                            # zoxide for better cd navigation
 eval "$(fzf --zsh)"                                                  # fuzzyfinder
 eval "$(oh-my-posh init zsh --config $ZSH_CONFIG/ohmyposh/zen.toml)" # Prompt
+
+# `fzf --zsh` re-binds TAB to its own fzf-completion widget; restore fzf-tab
+bindkey -M emacs '^I' fzf-tab-complete
+bindkey -M viins '^I' fzf-tab-complete
+
+
+# opencode
+export PATH=/home/cesar/.opencode/bin:$PATH
+
