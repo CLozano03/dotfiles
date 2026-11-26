@@ -7,7 +7,7 @@ onboarding = false
 agent_panel_sort = "priority"            # default "spaces". priority = bloqueados/terminados arriba
 show_agent_labels_on_pane_borders = true # default false. nombre del agente en el borde del pane
 prompt_new_tab_name = false              # default true. no preguntar el nombre al crear un tab
-# status_indicators = "dots"             # o símbolos estáticos
+status_indicators = "symbols"             # o símbolos estáticos
 # sidebar_width = 26
 # confirm_close = true
 # prompt_new_workspace_name = false
@@ -15,7 +15,7 @@ prompt_new_tab_name = false              # default true. no preguntar el nombre 
 # mouse_capture = true
 # copy_on_select = true
 
-status_indicators = "symbols"
+
 [ui.toast]
 delivery = "herdr"
 # delay_seconds = 1
@@ -30,14 +30,14 @@ enabled = false                          # default true. en WSL suele no haber a
 name = "tokyo-night"
 auto_switch = false
 [terminal]
-# new_cwd = "follow"                     # los panes nuevos heredan el directorio actual
-# default_shell = ""                     # vacío = $SHELL
+new_cwd = "follow"                     # los panes nuevos heredan el directorio actual
+default_shell = ""                     # vacío = $SHELL
 
 [session]
-# resume_agents_on_restore = true        # al reiniciar el servidor retoma las conversaciones de Claude
+resume_agents_on_restore = true        # al reiniciar el servidor retoma las conversaciones de Claude
 
 [worktrees]
-# directory = "~/.herdr/worktrees"       # <repo>/<rama> bajo esta ruta, fuera de tus repos
+directory = "~/.herdr/worktrees"       # <repo>/<rama> bajo esta ruta, fuera de tus repos
 
 [keys]
 prefix = "ctrl+space"                    # igual que tmux
@@ -48,7 +48,15 @@ close_pane = "alt+shift+q"
 zoom = "alt+shift+o"
 previous_tab = "alt+shift+h"
 next_tab = "alt+shift+l"
-resize_mode = "alt+shift+e"
+# Workspaces (equivalente a sesiones de tmux): j = siguiente, k = anterior
+next_workspace = "alt+shift+j"
+previous_workspace = "alt+shift+k"
+resize_mode = "alt+shift+e"              # herdr no tiene salida por inactividad (repeat-time de tmux); sale con esc
+# Resize directo, sin modo que cancelar
+resize_pane_left = "ctrl+alt+h"
+resize_pane_down = "ctrl+alt+j"
+resize_pane_up = "ctrl+alt+k"
+resize_pane_right = "ctrl+alt+l"
 rename_tab = "alt+comma"                 # puntuación con nombre y sin Shift (shift+, depende del teclado)
 toggle_sidebar = "alt+shift+b"           # default prefix+b. ocultar/mostrar la barra lateral
 # new_worktree = "prefix+shift+g"
@@ -97,3 +105,12 @@ key = "alt+shift+p"
 type = "plugin_action"
 command = "herdr-navigator.jump-back"
 description = "last workspace"
+
+# Tablero de features de spec-kit (spec-kanban): prefix+o abre el tablero del proyecto del pane enfocado
+# Plugin: herdr plugin install zeotyn/spec-kanban --ref release
+# Config del plugin: ~/.config/herdr/plugins/config/spec-kanban/config.json (tecla `c` en el tablero)
+[[keys.command]]
+key = "prefix+o"
+type = "plugin_action"
+command = "spec-kanban.spec-kanban-open"
+description = "spec-kanban board"
