@@ -1,0 +1,30 @@
+{
+  "kind": "gentle-pi.agent_model_profiles",
+  "version": 1,
+  "profiles": {
+    "current": {
+      "orchestrator": {
+        "model": "anthropic/claude-sonnet-5-5"
+      },
+      "gentle-ai-explore": {
+        "model": "anthropic/claude-haiku-4-5-20251001",
+        "thinking": "medium"
+      },
+      "gentle-ai-verify": {
+        "model": "anthropic/claude-haiku-4-5"
+      },
+      "gentle-ai-worker": {
+        "model": "anthropic/claude-sonnet-5-5"
+      },
+      "review-readability": {
+        "model": "anthropic/claude-sonnet-4-5",
+        "thinking": "low"
+      },
+      "review-reliability": {
+        "model": "anthropic/claude-sonnet-4-5",
+        "thinking": "low"
+      }
+    }
+  },
+  "active": "current"
+}

@@ -1,0 +1,22 @@
+{
+  "model_profiles": {
+    "gentle-ai-explore": {
+      "model": "anthropic/claude-haiku-4-5-20251001",
+      "effort": "medium"
+    },
+    "gentle-ai-verify": {
+      "model": "anthropic/claude-haiku-4-5"
+    },
+    "gentle-ai-worker": {
+      "model": "anthropic/claude-sonnet-5-5"
+    },
+    "review-readability": {
+      "model": "anthropic/claude-sonnet-4-5",
+      "effort": "low"
+    },
+    "review-reliability": {
+      "model": "anthropic/claude-sonnet-4-5",
+      "effort": "low"
+    }
+  }
+}

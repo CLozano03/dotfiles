@@ -1,0 +1,27 @@
+{
+  "lastChangelogVersion": "1.6.0",
+  "extensions": [
+    "-builtin:codemode"
+  ],
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-opus-5-5",
+  "compaction": {
+    "enabled": true
+  },
+  "hideThinkingBlock": true,
+  "defaultThinkingLevel": "low",
+  "packages": [
+    "npm:gentle-engram@0.8.0",
+    "git:github.com/DietrichGebert/ponytail"
+  ],
+  "modelThinkingLevels": {
+    "anthropic/claude-opus-5-5": "low",
+    "anthropic/claude-sonnet-5-5": "medium",
+    "anthropic/claude-haiku-5-5": "high"
+  },
+  "terminal": {
+    "clearOnShrink": true
+  },
+  "theme": "dark",
+  "steeringMode": "all"
+}
