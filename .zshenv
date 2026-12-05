@@ -19,3 +19,4 @@ export CACHE_DIR=$HOME/.cache/
 export PATH="$HOME/.local/bin:$HOME/cargo/.bin:$PATH"
 
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+export PATH="/home/cesar/.gentle-shell/bin:$PATH" # gentle-shell bundled install

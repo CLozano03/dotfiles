@@ -102,4 +102,20 @@ return {
          vim.g.vimtex_quickfix_open_on_warning = 0
       end,
    },
+
+   {
+      'obsidian-nvim/obsidian.nvim',
+      version = '*', -- use latest release, remove to use latest commit
+      ---@module 'obsidian'
+      ---@type obsidian.config
+      opts = {
+         legacy_commands = false, -- this will be removed in 4.0.0
+         workspaces = {
+            {
+               name = 'aikb',
+               path = '~/Documents/projects/ai-knowledge-base/',
+            },
+         },
+      },
+   },
 }

@@ -134,4 +134,73 @@ return {
          vim.g.vimtex_quickfix_mode = 0
       end,
    },
+   {
+      'zk-org/zk-nvim',
+      name = 'zk',
+      dependencies = { 'nvim-telescope/telescope.nvim' },
+      ft = 'markdown',
+      cmd = {
+         'ZkNotes',
+         'ZkNew',
+         'ZkNewFromTitleSelection',
+         'ZkNewFromContentSelection',
+         'ZkCd',
+         'ZkIndex',
+         'ZkTags',
+         'ZkMatch',
+         'ZkBacklinks',
+         'ZkLinks',
+         'ZkFollowLink',
+         'ZkAlias',
+         'ZkInsertLink',
+         'ZkInsertLinkAtSelection',
+      },
+      opts = {
+         -- Can be "telescope", "fzf", "fzf_lua", "minipick", "snacks_picker",
+         -- or select" (`vim.ui.select`).
+         -- NOTE: "fzf" here means the classic vim-fzf plugin (fzf#wrap), NOT
+         -- telescope-fzf-native -- since only Telescope is installed, use
+         -- its native picker instead.
+         picker = 'telescope',
+
+         lsp = {
+            -- `config` is passed to `vim.lsp.start(config)`
+            config = {
+               name = 'zk',
+               cmd = { 'zk', 'lsp' },
+               filetypes = { 'markdown' },
+               -- on_attach = ...
+               -- etc, see `:h vim.lsp.start()`
+            },
+
+            -- automatically attach buffers in a zk notebook that match the given filetypes
+            auto_attach = {
+               enabled = true,
+            },
+         },
+
+         tags = {
+            -- Configure how multiple tags should be combined in a ZkTags search
+            -- Can be "AND" or "OR"
+            multi_select_strategy = 'AND',
+         },
+      },
+      config = function(_, opts)
+         require('zk').setup(opts)
+         pcall(require('telescope').load_extension, 'zk')
+      end,
+      keys = {
+         { '<leader>zn', '<cmd>ZkNotes<cr>', desc = ' [Z]k [N]otes' },
+         { '<leader>zN', '<cmd>ZkNew { title = vim.fn.input("Title: ") }<cr>', desc = ' [Z]k [N]ew note' },
+         { '<leader>zt', '<cmd>ZkTags<cr>', desc = ' [Z]k [T]ags' },
+         { '<leader>zb', '<cmd>ZkBacklinks<cr>', desc = ' [Z]k [B]acklinks (this note)' },
+         { '<leader>zl', '<cmd>ZkLinks<cr>', desc = ' [Z]k [L]inks (this note)' },
+         {
+            '<leader>zf',
+            "<cmd>'<,'>ZkMatch<cr>",
+            mode = 'v',
+            desc = ' [Z]k [F]ind notes matching selection',
+         },
+      },
+   },
 }

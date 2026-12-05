@@ -3,6 +3,10 @@
     "output": "eDP-1",
     "layer": "top",
     "position": "top",
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "height": 26,
 
     // Load Modules
     "include": [
@@ -22,12 +26,11 @@
 
     // Modules Right
     "modules-right": [
+        "custom/notification",
         "tray",
         "network",
         "pulseaudio",
-        // "pulseaudio/slider",
-        "mic",
+        "custom/mic",
         "battery"
-        // "custom/power"
     ]
 }

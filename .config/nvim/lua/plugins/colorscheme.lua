@@ -21,4 +21,15 @@ return {
          vim.cmd.colorscheme 'tokyonight-night'
       end,
    },
+   --
+   -- {
+   --    'catppuccin/nvim',
+   --    name = 'catppuccin',
+   --    enable = true,
+   --    init = function()
+   --       vim.cmd.colorscheme 'catppuccin-mocha'
+   --    end,
+   --
+   --    priority = 1000,
+   -- },
 }

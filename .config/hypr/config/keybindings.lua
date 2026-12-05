@@ -25,12 +25,12 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/float
 
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.window.move({ workspace = "special:term" }))
 
-hl.bind("CTRL + ESCAPE", hl.dsp.exec_cmd(terminal .. '+ --title "btop" -e btop'))
+hl.bind("CTRL + ESCAPE", hl.dsp.exec_cmd(terminal .. " --title 'btop' -e btop"))
 
 hl.bind("SUPER + Y", hl.dsp.exec_cmd(bluetooth))
 hl.bind("SUPER + I", hl.dsp.exec_cmd(network))
 hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("waypaper"))
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("hyprpanel toggleWindow bar-0"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
 hl.bind("F5", hl.dsp.exec_cmd("reload"))
 
 -- ############# Workspaces ##############
@@ -40,7 +40,7 @@ for i = 1, 10 do
 	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
 	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 
-	if i > 5 then
+	if i < 5 then
 		hl.workspace_rule({ workspace = i, monitor = "eDP-1" })
 	else
 		hl.workspace_rule({ workspace = i, monitor = "HDMI-A-1" })
@@ -99,16 +99,13 @@ hl.bind("xf86audiomute", hl.dsp.exec_cmd("pamixer -t"), { locked = true })
 hl.bind("xf86AudioMicMute", hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
 
 -- Media controls
--- hl.bind("xf86AudioPlayPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
--- hl.bind("xf86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
--- hl.bind("xf86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
--- hl.bind("xf86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
--- hl.bind("xf86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
--- hl.bind("xf86audiostop", hl.dsp.exec_cmd("playerctl stop"), { locked = true })
---
+hl.bind("xf86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("xf86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+hl.bind("xf86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("xf86audiostop", hl.dsp.exec_cmd("playerctl stop"), { locked = true })
 hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd(SCRIPTS_DIR .. "/layout.sh"))
---
--- -- Screenshots
+
+-- Screenshots
 hl.bind("PRINT", hl.dsp.exec_cmd(screenshot_window))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot_zone))
 hl.bind(mainMod .. "  + S", hl.dsp.exec_cmd(screenshot_screen))
@@ -185,3 +182,86 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(SCRIPTS_DIR .. "/cliphist.sh"))
 -- hl.on("hyprland.start", function()
 -- 	hl.exec_cmd("hyprswitch init --show-title &")
 -- end)
+--
+--
+-- hl.bind(mainMod .. " + G", function()
+-- 	local mons = hl.get_monitors()
+--
+-- 	local names = {}
+-- 	for i, v in ipairs(mons) do
+-- 		if i <= 2 then
+-- 			names["monitor" .. i] = v.name
+-- 		end
+-- 	end
+--
+-- 	hl.dispatch(hl.dsp.workspace.swap_monitors(names))
+-- end)
+--
+-- -- Number 2: switch between mirroring external monitors and extend
+-- -- I persist into an env-var. Not sure what the intended way is.
+-- local envvar = "HYPR_MIRRORED"
+-- hl.bind(mainMod .. " + SHIFT + M", function()
+-- 	local mirrored_before = os.getenv(envvar)
+--
+-- 	local mons = hl.get_monitors()
+-- 	local nil_before = mirrored_before == ""
+-- 	for _, m in ipairs(mons) do
+-- 		if m.name ~= "eDP-1" then
+-- 			hl.env(envvar, m.name)
+-- 		end
+-- 	end
+--
+-- 	local mirrored = os.getenv(envvar)
+-- 	if mirrored == nil then
+-- 		return
+-- 	end
+--
+-- 	if not nil_before then
+-- 		hl.monitor({ output = mirrored, mode = "preferred", position = "-1920x0", scale = "1", mirror = "" })
+-- 		hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = "1", mirror = "" })
+-- 		hl.env(envvar, "")
+-- 	else
+-- 		hl.monitor({ output = mirrored, mode = "preferred", scale = "1", mirror = "eDP-1" })
+-- 	end
+-- end)
+
+-- -- Number 3: (I consider it) smart workspace focus
+-- for i = 1, 10 do
+-- 	local key = i % 10 -- 10 maps to key 0
+-- 	hl.bind(mainMod .. " + " .. key, function()
+-- 		local mons = hl.get_monitors()
+-- 		for _, mon in ipairs(mons) do
+-- 			if hl.get_active_workspace(mon.id).id == i then
+-- 				-- the desired workspace is active on monitor mon, let's just move focus there
+-- 				hl.dispatch(hl.dsp.focus({ monitor = mon.id }))
+-- 				return
+-- 			end
+-- 		end
+-- 		-- move the workspace to the current monitor, then focus
+-- 		hl.dispatch(hl.dsp.workspace.move({ workspace = i, monitor = hl.get_active_monitor().name }))
+-- 		hl.dispatch(hl.dsp.focus({ workspace = i }))
+-- 	end)
+-- 	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+-- end
+
+-- Number 4: no more strict workspace->monitor binding
+-- To use, call this at every bind that (a) moves focus, or (b) moves workspaces.
+-- local move_workspaces = function()
+-- 	local mons = hl.get_monitors()
+-- 	local wss = hl.get_workspaces()
+-- 	local actives = {}
+-- 	for _, mon in ipairs(mons) do
+-- 		table.insert(actives, hl.get_active_workspace(mon.id).id)
+-- 	end
+-- 	for _, ws in ipairs(wss) do
+-- 		local is_in_actives = false
+-- 		for _, active in ipairs(actives) do
+-- 			if active == ws.id then
+-- 				is_in_actives = true
+-- 			end
+-- 		end
+-- 		if not is_in_actives then
+-- 			hl.dispatch(hl.dsp.workspace.move({ workspace = ws.id, monitor = hl.get_active_monitor().id }))
+-- 		end
+-- 	end
+-- end

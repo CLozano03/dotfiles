@@ -1,1 +1,12 @@
 *.log
+.superpowers/
+.config/systemd/user/*.wants/
+.config/systemd/user/pipewire*.service*
+.local/bin/__pycache__/
+.local/bin/uv
+.local/bin/uvx
+.local/bin/copilot
+.local/bin/winapps-src/
+.local/bin/graphify
+.local/bin/graphify-mcp
+.local/bin/llm

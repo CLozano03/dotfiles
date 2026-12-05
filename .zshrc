@@ -60,3 +60,4 @@ bindkey -M viins '^I' fzf-tab-complete
 # opencode
 export PATH=/home/cesar/.opencode/bin:$PATH
 
+export PATH="/home/cesar/go/bin:$PATH"
